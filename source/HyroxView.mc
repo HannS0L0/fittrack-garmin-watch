@@ -388,7 +388,7 @@ class HyroxView extends WatchUi.View {
         } else if (status == :waiting) {
             drawCentered(dc, cx, statusY, Graphics.FONT_TINY, "Waiting for phone", COLOR_ORANGE);
             drawCentered(dc, cx, (H * 0.73).toNumber(), Graphics.FONT_XTINY, "Syncs automatically", COLOR_MUTED);
-            drawCentered(dc, cx, (H * 0.83).toNumber(), Graphics.FONT_XTINY, "BACK to exit", COLOR_MUTED);
+            drawCentered(dc, cx, (H * 0.83).toNumber(), Graphics.FONT_XTINY, "BACK or DOWN to exit", COLOR_MUTED);
         } else {
             drawCentered(dc, cx, statusY, Graphics.FONT_TINY, "Syncing...", COLOR_MUTED);
         }

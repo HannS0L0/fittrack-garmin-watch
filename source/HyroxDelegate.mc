@@ -21,6 +21,24 @@ class HyroxDelegate extends WatchUi.BehaviorDelegate {
             return true;
         }
 
+        // DOWN (bottom left) is a backup for watches with a faulty START or
+        // BACK/LAP button: it laps during a session and does BACK's job
+        // everywhere else, so a dead button never traps you in the app.
+        if (key == WatchUi.KEY_DOWN) {
+            if (gModel.state == :active) {
+                gModel.advance();
+                WatchUi.requestUpdate();
+                return true;
+            }
+            if (gModel.state == :finish) {
+                return onBack();
+            }
+            // :ready or :saved: leave the app, as BACK would. On :saved the
+            // result is already queued in Storage and syncs on next launch.
+            gModel.doExit();
+            return true;
+        }
+
         return false;
     }
 
